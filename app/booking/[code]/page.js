@@ -18,7 +18,7 @@ import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 import { AutoRefresh, Countdown, PaymentForm, PrintButton } from '@/components/BookingStatus';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Pesanan Anda' };
+export const metadata = { title: 'Pesanan Anda', robots: { index: false, follow: false } };
 
 export default async function BookingPage({ params }) {
   const { code: rawCode } = await params;
@@ -56,8 +56,8 @@ export default async function BookingPage({ params }) {
 
   return (
     <>
-      <SiteHeader name={settings.company_name} />
-      <main className="page-pad">
+      <SiteHeader name={settings.company_name} logo={settings.logo_url} />
+      <main id="konten" className="page-pad">
         <div className="container" style={{ maxWidth: 860 }}>
           {isPending && <AutoRefresh seconds={20} />}
 

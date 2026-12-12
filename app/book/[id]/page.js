@@ -9,7 +9,7 @@ import BookingForm from '@/components/BookingForm';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = { title: 'Pilih kursi' };
+export const metadata = { title: 'Pilih kursi', robots: { index: false, follow: false } };
 
 export default async function BookPage({ params }) {
   const { id: rawId } = await params;
@@ -36,8 +36,8 @@ export default async function BookPage({ params }) {
 
   return (
     <>
-      <SiteHeader name={settings.company_name} />
-      <main className="page-pad">
+      <SiteHeader name={settings.company_name} logo={settings.logo_url} />
+      <main id="konten" className="page-pad">
         <div className="container">
           <p className="small">
             <Link href="/#jadwal">Kembali ke jadwal</Link>

@@ -77,9 +77,24 @@ Di **Admin, Jadwal**:
 - **Salin**: membuka formulir jadwal baru berisi data jadwal itu, tanggal sudah dimajukan satu hari.
 - **Jadwal berulang**: pilih rute, bus, jam, harga, rentang tanggal (maksimal 92 hari), dan hari-hari berangkat. Pratinjau menampilkan jumlah jadwal yang akan dibuat. Jadwal yang sudah ada (bus dan waktu sama) dilewati, jadi aman dijalankan ulang.
 
+## Foto, logo, dan SEO
+
+- **Logo dan foto utama beranda:** Admin, Pengaturan. Isi alamat gambar (`https://...`, atau `/logo.png` bila file ditaruh di folder `public/`). Bila kosong, beranda memakai ikon bus bawaan dan tampil tanpa foto. Tidak ada foto contoh yang dipasang otomatis.
+- **Foto bus:** Admin, Bus, kolom "Foto bus". Foto pertama yang diisi pada tiap kelas tampil di bagian Kelas bus di beranda. Hanya alamat `http(s)` yang diterima.
+- **SEO:** judul dan deskripsi per halaman, alamat kanonis, gambar pratinjau tautan (Open Graph, dibuat otomatis dari nama dan slogan), `sitemap.xml`, `robots.txt`, dan data terstruktur `Organization` yang hanya memuat data yang Anda isi di Pengaturan. Halaman admin, pesanan, dan pemilihan kursi diberi `noindex`.
+- **Alamat situs:** di Vercel otomatis diambil dari domain produksi. Bila memakai domain sendiri, isi `NEXT_PUBLIC_SITE_URL` (contoh: `https://domain-anda.com`) agar sitemap dan pratinjau tautan memakai domain itu.
+- **Setelah memasang versi ini** jalankan `npm run db:setup` sekali (menambah kolom foto bus).
+
+## Halaman status dan aksesibilitas
+
+- Halaman 404, tampilan memuat, dan halaman error tersedia untuk publik dan admin.
+- Tautan "Lewati ke konten" untuk pengguna keyboard, fokus keyboard yang terlihat, dan area ketuk minimal 44 px di layar sentuh.
+- Rasio kontras pasangan warna utama sudah diperiksa terhadap WCAG AA (minimal 4,5:1). Teks sekunder digelapkan dari `#7a6352` menjadi `#68503f` karena sebelumnya kurang kontras di atas latar `--line`.
+- Animasi dimatikan bila pengguna memilih "kurangi gerakan".
+
 ## Memperbarui dari versi sebelumnya
 
-Fitur pembatasan laju memakai satu tabel baru. Setelah memasang versi ini, jalankan sekali dari komputer Anda dengan `DATABASE_URL` yang sama:
+Fitur pembatasan laju memakai satu tabel baru, dan foto bus menambah satu kolom. Setelah memasang versi ini, jalankan sekali dari komputer Anda dengan `DATABASE_URL` yang sama:
 
 ```bash
 npm run db:setup

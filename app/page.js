@@ -4,8 +4,10 @@ import { expireStale } from '@/lib/booking';
 import { getSettings, parseBlocks } from '@/lib/settings';
 import { TZ, fmtDate, fmtDuration, fmtTime, rupiah, tzLabel } from '@/lib/format';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
+import { safeImageUrl, siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { alternates: { canonical: '/' } };
 
 const PAGE_SIZE = 8;
 
@@ -44,6 +46,23 @@ async function loadSchedules({ from, to, date, limit = PAGE_SIZE + 1 }) {
   );
 }
 
+/** Data terstruktur untuk mesin pencari. Hanya berisi data yang benar-benar diisi admin. */
+function jsonLd(s) {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: s.company_name,
+    url: siteUrl(),
+    description: s.tagline,
+  };
+  if (s.contact_phone) data.telephone = s.contact_phone;
+  if (s.contact_email) data.email = s.contact_email;
+  if (s.address) data.address = { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'ID' };
+  const logo = safeImageUrl(s.logo_url);
+  if (logo) data.logo = logo.startsWith('/') ? `${siteUrl()}${logo}` : logo;
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
 export default async function HomePage({ searchParams }) {
   const sp = await searchParams;
   const from = typeof sp.from === 'string' ? sp.from : '';
@@ -74,7 +93,8 @@ export default async function HomePage({ searchParams }) {
          GROUP BY r.id ORDER BY trips DESC, r.origin LIMIT 8`,
       ),
       query(
-        `SELECT bus_class, count(*)::int AS n, max(capacity)::int AS seats, max(facilities) AS facilities
+        `SELECT bus_class, count(*)::int AS n, max(capacity)::int AS seats, max(facilities) AS facilities,
+                max(nullif(image_url, '')) AS image_url
          FROM buses WHERE status = 'active' GROUP BY bus_class ORDER BY bus_class`,
       ),
     ]);
@@ -85,7 +105,7 @@ export default async function HomePage({ searchParams }) {
 
   if (dbError) {
     return (
-      <main className="page-pad">
+      <main id="konten" className="page-pad">
         <div className="container">
           <div className="alert error">
             Situs belum bisa memuat data. Pastikan DATABASE_URL sudah diisi dan skrip <code>npm run db:setup</code> sudah dijalankan.
@@ -95,6 +115,7 @@ export default async function HomePage({ searchParams }) {
     );
   }
 
+  const heroImage = safeImageUrl(settings.hero_image);
   const faq = parseBlocks(settings.faq);
   const policy = parseBlocks(settings.policy);
   hasMore = schedules.length > shown;
@@ -111,8 +132,14 @@ export default async function HomePage({ searchParams }) {
 
   return (
     <>
-      <SiteHeader name={settings.company_name} />
+      <SiteHeader name={settings.company_name} logo={safeImageUrl(settings.logo_url)} />
+      <script
+        type="application/ld+json"
+        // eslint-disable-next-line react/no-danger
+        dangerouslySetInnerHTML={{ __html: jsonLd(settings) }}
+      />
 
+      <main id="konten">
       <section className="hero">
         <div className="container hero-grid">
           <div>
@@ -154,7 +181,12 @@ export default async function HomePage({ searchParams }) {
             </form>
           </div>
 
-          <div className="board" aria-label="Papan keberangkatan terdekat">
+          <div className="hero-side">
+          {heroImage && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="hero-photo" src={heroImage} alt={`Bus ${settings.company_name}`} width="900" height="560" fetchPriority="high" />
+          )}
+          <div className="board" role="region" aria-label="Papan keberangkatan terdekat">
             <div className="board-title">
               <span>Keberangkatan terdekat</span>
               <span>{tzLabel}</span>
@@ -172,6 +204,7 @@ export default async function HomePage({ searchParams }) {
                 </Link>
               );
             })}
+          </div>
           </div>
         </div>
       </section>
@@ -287,6 +320,10 @@ export default async function HomePage({ searchParams }) {
             <div className="fleet-grid">
               {fleet.map((f) => (
                 <div key={f.bus_class} className="fleet-card">
+                  {safeImageUrl(f.image_url) && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="fleet-photo" src={safeImageUrl(f.image_url)} alt={`Bus kelas ${f.bus_class}`} width="520" height="320" loading="lazy" />
+                  )}
                   <div className="cls">{f.bus_class}</div>
                   <div className="muted small">
                     {f.n} unit - sampai {f.seats} kursi
@@ -361,6 +398,8 @@ export default async function HomePage({ searchParams }) {
           </div>
         </section>
       )}
+
+      </main>
 
       <SiteFooter settings={settings} />
     </>

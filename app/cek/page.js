@@ -5,7 +5,11 @@ import { normalizePhone } from '@/lib/format';
 import { SiteFooter, SiteHeader } from '@/components/SiteChrome';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Cek pesanan' };
+export const metadata = {
+  title: 'Cek pesanan',
+  description: 'Lihat status pemesanan dan e-tiket bus Anda dengan kode pemesanan dan nomor HP.',
+  alternates: { canonical: '/cek' },
+};
 
 export default async function CekPage({ searchParams }) {
   const sp = await searchParams;
@@ -26,8 +30,8 @@ export default async function CekPage({ searchParams }) {
 
   return (
     <>
-      <SiteHeader name={settings.company_name} />
-      <main className="page-pad">
+      <SiteHeader name={settings.company_name} logo={settings.logo_url} />
+      <main id="konten" className="page-pad">
         <div className="container" style={{ maxWidth: 520 }}>
           <h1 style={{ fontSize: '2.2rem' }}>Cek pesanan</h1>
           <p className="muted">Masukkan kode pemesanan dan nomor HP yang Anda pakai saat memesan.</p>

@@ -10,6 +10,8 @@ const FIELDS = [
   { name: 'whatsapp', label: 'WhatsApp (format 628xxx)', hint: 'Dipakai untuk tautan chat di halaman tiket.' },
   { name: 'contact_email', label: 'Email' },
   { name: 'address', label: 'Alamat loket', full: true },
+  { name: 'logo_url', label: 'Logo (alamat gambar)', full: true, hint: 'Opsional. Contoh: https://... atau /logo.png bila file ditaruh di folder public. Bila kosong, ikon bus bawaan dipakai.' },
+  { name: 'hero_image', label: 'Foto utama beranda (alamat gambar)', full: true, hint: 'Opsional. Foto bus atau terminal Anda sendiri, lebar minimal 900 px. Bila kosong, beranda tampil tanpa foto.' },
   { name: 'payment_expiry_minutes', label: 'Batas waktu pembayaran (menit)', type: 'number', hint: 'Kursi dilepas bila belum dibayar.' },
   { name: 'max_seats_per_booking', label: 'Maksimal kursi per pemesanan', type: 'number' },
   {

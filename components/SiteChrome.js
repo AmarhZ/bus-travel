@@ -11,14 +11,19 @@ function BusIcon() {
   );
 }
 
-export function SiteHeader({ name }) {
+export function SiteHeader({ name, logo }) {
   return (
     <header className="site-header no-print">
       <div className="container">
         <Link href="/" className="brand">
-          <span className="brand-mark">
-            <BusIcon />
-          </span>
+          {logo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className="brand-logo" src={logo} alt="" width="36" height="36" />
+          ) : (
+            <span className="brand-mark">
+              <BusIcon />
+            </span>
+          )}
           {name}
         </Link>
         <nav className="nav" aria-label="Menu utama">

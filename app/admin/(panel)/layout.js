@@ -19,7 +19,7 @@ export default async function PanelLayout({ children }) {
   return (
     <div className="admin-shell">
       <AdminNav username={session.username} companyName={name} />
-      <main className="admin-main">{children}</main>
+      <main id="konten" className="admin-main">{children}</main>
     </div>
   );
 }

@@ -45,6 +45,7 @@ const fields = [
     ],
   },
   { name: 'facilities', label: 'Fasilitas', type: 'textarea', full: true, placeholder: 'AC, Toilet, USB charger' },
+  { name: 'image_url', label: 'Foto bus (alamat gambar)', full: true, placeholder: 'https://...', hint: 'Opsional. Foto bus pertama yang diisi pada tiap kelas tampil di bagian Kelas bus di beranda.' },
 ];
 
 export default function BusesPage() {

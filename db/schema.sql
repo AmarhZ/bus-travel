@@ -19,8 +19,11 @@ CREATE TABLE IF NOT EXISTS buses (
   seat_layout TEXT NOT NULL DEFAULT '2-2' CHECK (seat_layout IN ('2-2', '2-1', '1-1')),
   facilities TEXT NOT NULL DEFAULT '',
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'maintenance', 'retired')),
+  image_url TEXT NOT NULL DEFAULT '',
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+ALTER TABLE buses ADD COLUMN IF NOT EXISTS image_url TEXT NOT NULL DEFAULT '';
 
 CREATE TABLE IF NOT EXISTS routes (
   id SERIAL PRIMARY KEY,

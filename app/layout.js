@@ -1,5 +1,6 @@
 import './globals.css';
 import { getSettings } from '@/lib/settings';
+import { siteUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,9 +14,14 @@ export async function generateMetadata() {
   } catch {
     // database belum siap: pakai nilai bawaan
   }
+  const title = `${name} - Tiket bus antarkota`;
   return {
-    title: { default: `${name} - Tiket bus antarkota`, template: `%s | ${name}` },
+    metadataBase: new URL(siteUrl()),
+    title: { default: title, template: `%s | ${name}` },
     description: tagline,
+    applicationName: name,
+    openGraph: { type: 'website', locale: 'id_ID', siteName: name, title, description: tagline },
+    twitter: { card: 'summary_large_image', title, description: tagline },
   };
 }
 
@@ -36,7 +42,12 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="stylesheet" href={FONTS} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#konten">
+          Lewati ke konten
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
